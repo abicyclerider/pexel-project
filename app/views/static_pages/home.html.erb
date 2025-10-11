@@ -1,0 +1,21 @@
+<h1>Pexels Photo Widget</h1>
+
+<!-- Form to submit collection ID -->
+<%= form_with url: root_path, method: :get do |form| %>
+  <%= form.label :collection_id, "Enter Pexels Collection ID:" %>
+  <%= form.text_field :collection_id, placeholder: "e.g., abc123xyz" %>
+  <%= form.submit "Get Photos" %>
+<% end %>
+
+<!-- Display photos if they exist -->
+<% if @photos %>
+  <h2>Photos from Collection</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+    <% @photos.each do |photo| %>
+      <div>
+        <img src="<%= photo.src['medium'] %>" alt="Photo by <%= photo.user.name %>" style="width: 100%; border-radius: 8px;">
+        <p style="font-size: 12px; color: #666;">Photo by <%= photo.user.name %></p>
+      </div>
+    <% end %>
+  </div>
+<% end %>
